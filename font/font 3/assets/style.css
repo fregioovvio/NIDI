@@ -1,0 +1,491 @@
+
+@font-face {
+	font-family: "Unica Var";
+	src: url("unica.woff2") format("woff2");
+	font-weight: 1 1000;
+	font-style: normal;
+}
+
+* {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 11px;
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+	background: #dddddd;
+	color: #6d6d6d;
+	touch-action: none;
+}
+
+.title {
+	font-weight: bold;
+}
+
+#info {
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	margin: 0;
+	line-height: 14px;
+}
+
+#info p {
+	margin: 0;
+}
+
+.stage {
+	min-height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.frame {
+	position: relative;
+	height: min(60vh, calc((100vw - 80px) * 10 / 7));
+	width: calc(min(60vh, calc((100vw - 80px) * 10 / 7)) * 7 / 10);
+	flex: none;
+}
+
+@media (max-width: 768px) {
+	.frame {
+		width: min(70vw, calc(60vh * 7 / 10));
+		height: calc(min(70vw, calc(60vh * 7 / 10)) * 10 / 7);
+	}
+}
+
+#sheet {
+	width: 100%;
+	height: 100%;
+	background: #fff;
+	position: relative;
+	overflow: hidden;
+}
+
+.grid {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.row {
+	display: flex;
+	flex: none;
+	width: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	border-bottom: 1px solid #000;
+}
+
+.row:last-child {
+	border-bottom: 0;
+}
+
+.cell {
+	flex: 1 1 0%;
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	overflow: hidden;
+}
+
+.cell + .cell {
+	border-left: 1px solid #000;
+}
+
+/* glifi */
+.glyph {
+	color: #000;
+	font-size: 120px;
+	line-height: 100%;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.glyph2 {
+	color: #000;
+	font-size: 9.2px;
+	line-height: 112%;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* animazioni base font variabile */
+.weight {
+	animation: weight 2s ease-in-out infinite alternate;
+}
+
+.italic {
+	animation: italic 2s ease-in-out infinite alternate;
+}
+
+.width {
+	animation: width 2s ease-in-out infinite alternate;
+}
+
+@keyframes weight {
+	from { font-variation-settings: "wght" 100; }
+	to { font-variation-settings: "wght" 900; }
+}
+
+@keyframes italic {
+	from { font-variation-settings: "wght" 100, "ital" 0; }
+	to { font-variation-settings: "wght" 100, "ital" 1; }
+}
+
+@keyframes width {
+	from { font-variation-settings: "wght" 100, "wdth" 62; }
+	to { font-variation-settings: "wght" 900, "wdth" 100; }
+}
+
+/* --- META SUPERIORE */
+
+.row-top {
+	height: 25%;
+	animation: topRowShrinkUp 12s ease-in-out infinite;
+}
+
+.row-top .cell-k {
+	flex: 1 1 0%;
+	min-width: 0;
+}
+
+.row-top .cell-a {
+	flex: 0 0 50%;
+	min-width: 0;
+	animation: collapseA 6s ease-in-out infinite alternate;
+}
+
+.row-top .cell-a .glyph,
+.row-bottom .cell-at .glyph {
+	font-size: 96px;
+}
+
+
+.katia-wrap {
+	display: flex;
+	align-items: baseline;
+	white-space: nowrap;
+}
+
+.katia-letter {
+	font-size: 96px;
+	line-height: 100%;
+	white-space: nowrap;
+}
+
+.atia-mask {
+	font-size: 96px;
+	overflow: hidden;
+	padding-bottom: 0.25em;
+	margin-bottom: -0.25em;
+	animation: revealAtia 6s ease-in-out infinite alternate;
+}
+
+@keyframes collapseA {
+	0%, 25% {
+		flex: 0 0 50%;
+		padding: 20px;
+		opacity: 1;
+		border-left-width: 1px;
+	}
+	75%, 100% {
+		flex: 0 0 0%;
+		padding-left: 0;
+		padding-right: 0;
+		opacity: 0;
+		border-left-width: 0;
+	}
+}
+
+@keyframes revealAtia {
+	0%, 35% {
+		max-width: 0;
+		opacity: 0;
+	}
+	80%, 100% {
+		max-width: 3em;
+		opacity: 1;
+	}
+}
+
+@keyframes topRowShrinkUp {
+	0%, 35% {
+		height: 25%;
+		opacity: 1;
+		border-bottom-width: 1px;
+	}
+	52%, 76% {
+		height: 0%;
+		opacity: 0;
+		border-bottom-width: 0;
+	}
+	92%, 100% {
+		height: 25%;
+		opacity: 1;
+		border-bottom-width: 1px;
+	}
+}
+
+.row-unica {
+	height: 25%;
+	animation: unicaRowOpenUp 12s ease-in-out infinite;
+}
+
+.unica-stage {
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	gap: 4px;
+	animation: unicaStageAlign 12s ease-in-out infinite;
+}
+
+.unica-title {
+	font-size: 80px;
+	line-height: 95%;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.sub-77-overflow {
+	width: 100%;
+	overflow: hidden;
+}
+
+.sub-77-mask {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	transform: translateY(115%);
+	animation: slide77Up 12s ease-in-out infinite;
+}
+
+.sub-77 {
+	font-size: 64px;
+	line-height: 100%;
+	text-align: center;
+	white-space: nowrap;
+}
+
+@keyframes unicaRowOpenUp {
+	0%, 35% {
+		height: 25%;
+	}
+	52%, 76% {
+		height: 50%;
+	}
+	92%, 100% {
+		height: 25%;
+	}
+}
+
+@keyframes unicaStageAlign {
+	0%, 35% {
+		justify-content: center;
+	}
+	52%, 76% {
+		justify-content: flex-start;
+	}
+	92%, 100% {
+		justify-content: center;
+	}
+}
+
+@keyframes slide77Up {
+	0%, 35% {
+		transform: translateY(115%);
+	}
+	52%, 76% {
+		transform: translateY(0%);
+	}
+	92%, 100% {
+		transform: translateY(115%);
+	}
+}
+
+/* --- META INFERIORE */
+
+.row-lorem {
+	height: 25%;
+	animation: loremRowOpenDown 12s ease-in-out infinite;
+}
+
+.lorem-cell {
+	align-items: flex-start;
+	justify-content: flex-start;
+	padding: 20px 20px 24px 20px;
+}
+
+.lorem-mask {
+	width: 100%;
+	overflow: hidden;
+	animation: loremMaskOpen 12s ease-in-out infinite;
+}
+
+.row-bottom {
+	height: 25%;
+	animation: bottomRowCloseDown 12s ease-in-out infinite;
+}
+
+.row-bottom .cell-at {
+	flex: 0 0 50%;
+	min-width: 0;
+	animation: collapseAt 6s ease-in-out infinite alternate;
+}
+
+.row-bottom .cell-t {
+	flex: 1 1 0%;
+	min-width: 0;
+	animation: removeTBorder 6s ease-in-out infinite alternate;
+}
+
+.type-wrap {
+	display: flex;
+	align-items: baseline;
+	white-space: nowrap;
+}
+
+.type-letter {
+	font-size: 96px;
+	line-height: 100%;
+	white-space: nowrap;
+}
+
+.ype-mask {
+	font-size: 96px;
+	overflow: hidden;
+	padding-bottom: 0.25em;
+	margin-bottom: -0.25em;
+	animation: revealYpe 6s ease-in-out infinite alternate;
+}
+
+@keyframes collapseAt {
+	0%, 25% {
+		flex: 0 0 50%;
+		padding: 20px;
+		opacity: 1;
+	}
+	75%, 100% {
+		flex: 0 0 0%;
+		padding-left: 0;
+		padding-right: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes removeTBorder {
+	0%, 25% {
+		border-left-width: 1px;
+	}
+	75%, 100% {
+		border-left-width: 0;
+	}
+}
+
+@keyframes revealYpe {
+	0%, 35% {
+		max-width: 0;
+		opacity: 0;
+	}
+	80%, 100% {
+		max-width: 3em;
+		opacity: 1;
+	}
+}
+
+@keyframes loremRowOpenDown {
+	0%, 35% {
+		height: 25%;
+		border-bottom-width: 1px;
+	}
+	52%, 76% {
+		height: 50%;
+		border-bottom-width: 0;
+	}
+	92%, 100% {
+		height: 25%;
+		border-bottom-width: 1px;
+	}
+}
+
+@keyframes loremMaskOpen {
+	0%, 35% {
+		max-height: 11.2em;
+	}
+	52%, 76% {
+		max-height: 30em;
+	}
+	92%, 100% {
+		max-height: 11.2em;
+	}
+}
+
+@keyframes bottomRowCloseDown {
+	0%, 35% {
+		height: 25%;
+		opacity: 1;
+		border-top-width: 1px;
+	}
+	52%, 76% {
+		height: 0%;
+		opacity: 0;
+		border-top-width: 0;
+	}
+	92%, 100% {
+		height: 25%;
+		opacity: 1;
+		border-top-width: 1px;
+	}
+}
+
+/* crocini */
+.crop {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+}
+
+.tl {
+	left: 0;
+	top: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.tr {
+	right: 0;
+	top: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}
+
+.bl {
+	left: 0;
+	bottom: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.br {
+	right: 0;
+	bottom: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}

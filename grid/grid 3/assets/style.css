@@ -1,0 +1,145 @@
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+/* GRID ANIMATION */
+.grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  animation: morphGrid 4s ease-in-out infinite;
+}
+
+@keyframes morphGrid {
+  0%, 100% {
+    grid-template-columns: 1fr 2fr 1fr 2fr;
+    grid-template-rows: 2fr 1fr 2fr 1fr;
+    gap: 8px;
+  }
+  33% {
+    grid-template-columns: 3fr 0.1fr 0.1fr 3fr;
+    grid-template-rows: 1fr 3fr 3fr 1fr;
+    gap: 1px;
+  }
+  66% {
+    grid-template-columns: 0.2fr 3fr 3fr 0.2fr;
+    grid-template-rows: 3fr 0.2fr 0.2fr 3fr;
+    gap: 2px;
+  }
+}
+
+.block {
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+}
+
+.pill {
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  border-radius: 999px;
+}
+
+.red {
+  background-color: #ff0000;
+}

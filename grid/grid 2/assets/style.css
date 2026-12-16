@@ -1,0 +1,315 @@
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  position: relative;
+  /* overflow: hidden; */
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+/* ABSOLUTE LINES */
+ .line {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background-color: #000000;
+  left: 0;
+  /*transition: top 1s cubic-bezier(0.8, 0, 0.2, 1), background-color 2s ease-out;*/
+}
+.line-vertical {
+  position: absolute;
+  height: 100%;
+  width: 1px;
+  background-color: #000000;
+  top: 0;
+} 
+
+/* #sheet:hover .line,
+#sheet:hover .line-vertical {
+  background-color: #ff0000;
+} */
+
+@keyframes changeTop {
+  0% {
+    top: 20px;
+  }
+  50% {
+    top: 50%;
+  }
+  100% {
+    top: 20px;
+  }
+}
+
+.top {
+  top: 20px;
+  /*height: 20px;
+  /* animation: changeTop 2s ease-in-out infinite; */
+}
+/* .top:hover {
+  background-color: #ff0000;
+} */
+.center {
+  top: 50%;
+}
+.bottom {
+  top: calc(100% - 20px);
+}
+
+.left {
+  left: 20px;
+}
+.middle {
+  left: 50%;
+}
+.right {
+  /* left: calc(100% - 20px); */
+  right: 20px;
+}
+
+/* FLEX */
+.flex {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+  animation: myTransform 2s ease-in-out infinite;
+  /* transform-origin: top left; */
+}
+
+@keyframes myTransform {
+  0% {
+    /* transform: scale(100%); */
+    /* transform: rotate(0deg); */
+    /* transform: skewX(0); */
+    /* transform: scaleX(100%); */
+    transform: scale(100%) rotate(0deg);
+  }
+  50% {
+    /* transform: scale(150%); */
+    /* transform: rotate(45deg); */
+    /* transform: skewX(25deg); */
+    /* transform: scaleX(150%); */
+    transform: scale(120%) rotate(25deg);
+  }
+  100% {
+    /* transform: scale(100%); */
+    /* transform: rotate(0deg); */
+    /* transform: skewX(0); */
+    /* transform: scaleX(100%); */
+    transform: scale(100%) rotate(0deg);
+  }
+}
+
+.flex-vertical {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.line {
+  height: 100%;
+  width: 1px;
+  background-color: #000000;
+}
+
+.line-horiz {
+  width: 100%;
+  height: 1px;
+  background-color: #000000;
+}
+
+@keyframes move {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(20px);
+  }
+  75% {
+    transform: translateX(-20px);
+  }
+}
+/* .moving {
+  animation: move 2s ease-in-out infinite;
+} */
+
+
+/* GRID */
+.grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  border: 1px solid black;
+  animation: giro-angoli 4s ease-in-out infinite;
+}
+
+.grid > .myLine {
+  border: 1px solid black;
+}
+
+.grid > .red {
+  background-color: white;
+  border: none;
+  overflow: hidden;
+}
+
+@keyframes giro-angoli {
+  0%, 100% {
+    grid-template-columns: 6fr 2fr 6fr 2fr 6fr;
+    grid-template-rows: 6fr 2fr 6fr 2fr 6fr;
+  }
+  20% {
+    grid-template-columns: 50fr 2fr 6fr 2fr 6fr;
+    grid-template-rows: 50fr 2fr 6fr 2fr 6fr;
+  } 
+  40% {
+    grid-template-columns: 6fr 2fr 6fr 2fr 50fr;
+    grid-template-rows: 50fr 2fr 6fr 2fr 6fr;
+  }
+  60% {
+    grid-template-columns: 6fr 2fr 6fr 2fr 50fr;
+    grid-template-rows: 6fr 2fr 6fr 2fr 50fr;
+  }
+  80% {
+    grid-template-columns: 50fr 2fr 6fr 2fr 6fr;
+    grid-template-rows: 6fr 2fr 6fr 2fr 50fr;
+  }
+}
+
+/* fusione bordi ai vari keyframe */
+.fusione-sopra {
+  animation: togli-bordo-20 4s ease-in-out infinite;
+}
+@keyframes togli-bordo-20 {
+  0%, 100% { border-color: black; }
+  20% { border-color: transparent; }
+}
+
+.fusione-destra {
+  animation: togli-bordo-40 4s ease-in-out infinite;
+}
+@keyframes togli-bordo-40 {
+  0%, 100% { border-color: black; }
+  40% { border-color: transparent; }
+}
+
+.fusione-sotto {
+  animation: togli-bordo-60 4s ease-in-out infinite;
+}
+@keyframes togli-bordo-60 {
+  0%, 100% { border-color: black; }
+  60% { border-color: transparent; }
+}
+
+.fusione-sinistra {
+  animation: togli-bordo-80 4s ease-in-out infinite;
+}
+@keyframes togli-bordo-80 {
+  0%, 70%, 90%, 100% { border-color: black; }
+  80% { border-color: transparent; }
+}
