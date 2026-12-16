@@ -1,6 +1,6 @@
 # NIDI – Design dei Servizi – Design dell'Interfaccia 2
 
-Repository delle esercitazioni realizzate dal gruppo **NIDI** durante la prima parte del corso **Design dei Servizi - Design dell'Interfaccia 2**, tenuto da Leonardo Angelucci e Carlo Andrea Schlatter ([unstated.co](https://unstated.co)) per il corso triennale dell'ISIA U.
+Repository delle esercitazioni realizzate dal gruppo **NIDI** durante la prima parte del corso **Design dei Servizi - Design dell'Interfaccia 2** tenuto da Leonardo Angelucci e Carlo Andrea Schlatter ([unstated.co](https://unstated.co)) per il corso triennale dell'ISIA U.
 
 **Autori:** Elia Miodini, Nina Pambianco
 
